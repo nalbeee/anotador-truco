@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Contador from "./Contador";
-import { gano, mostrar, normalizarPartida, partidaNueva, restar, sumar } from "./puntaje";
+import { LIMITES, gano, mostrar, normalizarPartida, partidaNueva, restar, sumar } from "./puntaje";
 import "./App.css";
 
 const CLAVE_STORAGE = "anotador-truco";
@@ -33,12 +33,17 @@ function App() {
     setPartida((prev) => ({ ...prev, [equipo]: operacion(prev[equipo], prev.limite) }));
   }
 
-  function nuevoJuego() {
+  function confirmarReinicio() {
     const enCurso = nosotros > 0 || ellos > 0;
-    if (enCurso && !ganador && !window.confirm("¿Empezar un juego nuevo? Se pierde el puntaje actual.")) {
-      return;
-    }
-    setPartida(partidaNueva(limite));
+    return !enCurso || ganador || window.confirm("¿Empezar un juego nuevo? Se pierde el puntaje actual.");
+  }
+
+  function nuevoJuego() {
+    if (confirmarReinicio()) setPartida(partidaNueva(limite));
+  }
+
+  function cambiarLimite(nuevoLimite) {
+    if (nuevoLimite !== limite && confirmarReinicio()) setPartida(partidaNueva(nuevoLimite));
   }
 
   const equipos = [
@@ -49,6 +54,18 @@ function App() {
   return (
     <div className="app">
       <h1>Anotador de Truco</h1>
+      <div className="selector-limite" role="group" aria-label="Puntos de la partida">
+        {LIMITES.map((l) => (
+          <button
+            key={l}
+            className={l === limite ? "activo" : ""}
+            aria-pressed={l === limite}
+            onClick={() => cambiarLimite(l)}
+          >
+            A {l}
+          </button>
+        ))}
+      </div>
       {ganador && <div className="ganador">¡Ganó {ganador}!</div>}
       <div className="columnas">
         {equipos.map(({ clave, titulo, puntos }) => {

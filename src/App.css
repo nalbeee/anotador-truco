@@ -21,6 +21,29 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
+.selector-limite {
+  display: flex;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #555;
+}
+
+.selector-limite button {
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  background: #2a2a2a;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.selector-limite button.activo {
+  background: #4caf50;
+  color: white;
+  font-weight: bold;
+}
+
 .ganador {
   margin-bottom: 1.5rem;
   padding: 0.8rem 1.5rem;
