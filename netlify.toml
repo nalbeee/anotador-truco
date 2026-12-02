@@ -1,0 +1,10 @@
+# Configuración de deploy en Netlify
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# El service worker no se cachea, así los celulares reciben enseguida las versiones nuevas
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

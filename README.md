@@ -34,8 +34,8 @@ npm test         # tests de la lógica de puntaje (Vitest)
 
 ## Publicación
 
-Cada push a `main` corre lint, tests y build, y publica `dist/` en GitHub Pages
-(`.github/workflows/deploy.yml`). En el repo hay que tener **Settings → Pages → Source: GitHub Actions**.
+La app está publicada en **Netlify**: cada push a `main` dispara un deploy nuevo.
+La configuración del build está en `netlify.toml` (`npm run build`, carpeta `dist`).
 
 ## Stack
 
