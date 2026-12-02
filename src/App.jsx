@@ -12,7 +12,7 @@ function App() {
     setEquipo((prev) => {
       if (prev.fase === "Malas") {
         if (prev.valor === 15) {
-          return { fase: "Buenas", valor: 0 };
+          return { fase: "Buenas", valor: 1 };
         }
         return { ...prev, valor: prev.valor + 1 };
       } else {
@@ -28,7 +28,7 @@ function App() {
         if (prev.valor === 0) return prev; // no baja de 0 malas
         return { ...prev, valor: prev.valor - 1 };
       } else {
-        if (prev.valor === 0) {
+        if (prev.valor === 1) {
           return { fase: "Malas", valor: 15 };
         }
         return { ...prev, valor: prev.valor - 1 };
