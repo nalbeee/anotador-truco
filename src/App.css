@@ -85,7 +85,25 @@ h1 {
 .numero {
   font-size: 5rem;
   font-weight: bold;
-  margin: 1rem 0;
+  margin: 1rem 0 0.5rem;
+}
+
+.fosforos {
+  display: flex;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin-bottom: 1rem;
+}
+
+.grupo-fosforos {
+  width: 44px;
+  height: 44px;
+}
+
+.grupo-fosforos line {
+  stroke: #f5deb3;
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 
 .botones {
