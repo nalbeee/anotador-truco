@@ -4,9 +4,9 @@ App web para anotar los puntos de una partida de truco entre dos equipos (**Noso
 
 ## Reglas de puntaje
 
-- Se puede jugar **a 30** (15 **malas** y 15 **buenas**) o **a 15**.
-- Con `+` se suma un punto. A 30, al pasar de 15 malas se llega a 1 buena.
-- Con `−` se resta un punto (se puede corregir pasando de 1 buena a 15 malas).
+- Se puede jugar **a 30** (15 **malas** y 15 **buenas**) o **a 15** (8 malas y 7 buenas).
+- Con `+` se suma un punto. Al pasar la última mala se llega a 1 buena.
+- Con `−` se resta un punto (se puede corregir volviendo de 1 buena a la última mala).
 - Al llegar al límite se anuncia el ganador y se bloquean los `+`.
 - **Nuevo juego** (o cambiar entre 15 y 30) reinicia la partida; si hay una en curso, pide confirmación.
 

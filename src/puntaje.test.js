@@ -42,8 +42,11 @@ describe("mostrar", () => {
     expect(mostrar(30, 30)).toEqual({ fase: "Buenas", valor: 15 });
   });
 
-  it("a 15: sin fase", () => {
-    expect(mostrar(7, 15)).toEqual({ fase: null, valor: 7 });
+  it("a 15: malas de 0 a 8, buenas de 1 a 7", () => {
+    expect(mostrar(0, 15)).toEqual({ fase: "Malas", valor: 0 });
+    expect(mostrar(8, 15)).toEqual({ fase: "Malas", valor: 8 });
+    expect(mostrar(9, 15)).toEqual({ fase: "Buenas", valor: 1 });
+    expect(mostrar(15, 15)).toEqual({ fase: "Buenas", valor: 7 });
   });
 });
 

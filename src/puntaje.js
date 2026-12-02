@@ -1,8 +1,12 @@
 // Lógica de puntaje del truco, sin nada de React.
 // Cada equipo se representa con un número de puntos totales (0..limite).
-// En partida a 30: 0..15 son malas y 16..30 son 1..15 buenas.
+// A 30: 0..15 son malas y 16..30 son 1..15 buenas.
+// A 15: 0..8 son malas y 9..15 son 1..7 buenas.
 
 export const LIMITES = [15, 30];
+
+// Hasta cuántos puntos se está en las malas, según el límite de la partida.
+const MALAS = { 15: 8, 30: 15 };
 export const LIMITE_POR_DEFECTO = 30;
 
 export function sumar(puntos, limite) {
@@ -17,11 +21,11 @@ export function gano(puntos, limite) {
   return puntos === limite;
 }
 
-// Qué mostrar en pantalla: fase ("Malas" / "Buenas", o null a 15) y el número.
+// Qué mostrar en pantalla: fase ("Malas" / "Buenas") y el número dentro de esa fase.
 export function mostrar(puntos, limite) {
-  if (limite === 15) return { fase: null, valor: puntos };
-  if (puntos <= 15) return { fase: "Malas", valor: puntos };
-  return { fase: "Buenas", valor: puntos - 15 };
+  const malas = MALAS[limite];
+  if (puntos <= malas) return { fase: "Malas", valor: puntos };
+  return { fase: "Buenas", valor: puntos - malas };
 }
 
 export function partidaNueva(limite = LIMITE_POR_DEFECTO) {
