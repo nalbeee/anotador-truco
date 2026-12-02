@@ -1,16 +1,14 @@
-function Contador({ titulo, fase, valor, puedeSumar, onSumar, onRestar }) {
-  const puedeRestar = !(fase === "Malas" && valor === 0);
-
+function Contador({ titulo, fase, valor, puedeSumar, puedeRestar, onSumar, onRestar }) {
   return (
     <div className="columna">
       <h2>{titulo}</h2>
-      <h3>{fase}</h3>
+      {fase && <h3>{fase}</h3>}
       <div className="numero">{valor}</div>
       <div className="botones">
-        <button onClick={onRestar} disabled={!puedeRestar}>
+        <button onClick={onRestar} disabled={!puedeRestar} aria-label={`Restar punto a ${titulo}`}>
           -
         </button>
-        <button onClick={onSumar} disabled={!puedeSumar}>
+        <button onClick={onSumar} disabled={!puedeSumar} aria-label={`Sumar punto a ${titulo}`}>
           +
         </button>
       </div>
