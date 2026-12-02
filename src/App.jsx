@@ -1,16 +1,51 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Contador from "./Contador";
 import "./App.css";
 
 const ESTADO_INICIAL = { fase: "Malas", valor: 0 };
+const CLAVE_STORAGE = "anotador-truco";
+
+function esEstadoValido(e) {
+  return (
+    e &&
+    (e.fase === "Malas" || e.fase === "Buenas") &&
+    Number.isInteger(e.valor) &&
+    e.valor >= (e.fase === "Malas" ? 0 : 1) &&
+    e.valor <= 15
+  );
+}
+
+function cargarPartida() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_STORAGE));
+    if (esEstadoValido(guardado?.nosotros) && esEstadoValido(guardado?.ellos)) {
+      return guardado;
+    }
+  } catch {
+    // storage no disponible o dato corrupto: se arranca de cero
+  }
+  return { nosotros: ESTADO_INICIAL, ellos: ESTADO_INICIAL };
+}
+
+function esInicial(e) {
+  return e.fase === "Malas" && e.valor === 0;
+}
 
 function gano(equipo) {
   return equipo.fase === "Buenas" && equipo.valor === 15;
 }
 
 function App() {
-  const [nosotros, setNosotros] = useState(ESTADO_INICIAL);
-  const [ellos, setEllos] = useState(ESTADO_INICIAL);
+  const [nosotros, setNosotros] = useState(() => cargarPartida().nosotros);
+  const [ellos, setEllos] = useState(() => cargarPartida().ellos);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify({ nosotros, ellos }));
+    } catch {
+      // si no se puede guardar, la app sigue funcionando igual
+    }
+  }, [nosotros, ellos]);
 
   const ganador = gano(nosotros) ? "Nosotros" : gano(ellos) ? "Ellos" : null;
 
@@ -43,6 +78,10 @@ function App() {
   }
 
   function nuevoJuego() {
+    const enCurso = !esInicial(nosotros) || !esInicial(ellos);
+    if (enCurso && !ganador && !window.confirm("¿Empezar un juego nuevo? Se pierde el puntaje actual.")) {
+      return;
+    }
     setNosotros(ESTADO_INICIAL);
     setEllos(ESTADO_INICIAL);
   }
