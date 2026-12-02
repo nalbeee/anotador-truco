@@ -4,9 +4,15 @@ import "./App.css";
 
 const ESTADO_INICIAL = { fase: "Malas", valor: 0 };
 
+function gano(equipo) {
+  return equipo.fase === "Buenas" && equipo.valor === 15;
+}
+
 function App() {
   const [nosotros, setNosotros] = useState(ESTADO_INICIAL);
   const [ellos, setEllos] = useState(ESTADO_INICIAL);
+
+  const ganador = gano(nosotros) ? "Nosotros" : gano(ellos) ? "Ellos" : null;
 
   function sumar(setEquipo) {
     setEquipo((prev) => {
@@ -44,11 +50,13 @@ function App() {
   return (
     <div className="app">
       <h1>Anotador de Truco</h1>
+      {ganador && <div className="ganador">¡Ganó {ganador}!</div>}
       <div className="columnas">
         <Contador
           titulo="Nosotros"
           fase={nosotros.fase}
           valor={nosotros.valor}
+          puedeSumar={!ganador}
           onSumar={() => sumar(setNosotros)}
           onRestar={() => restar(setNosotros)}
         />
@@ -56,6 +64,7 @@ function App() {
           titulo="Ellos"
           fase={ellos.fase}
           valor={ellos.valor}
+          puedeSumar={!ganador}
           onSumar={() => sumar(setEllos)}
           onRestar={() => restar(setEllos)}
         />

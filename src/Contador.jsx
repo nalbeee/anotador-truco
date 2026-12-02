@@ -1,6 +1,5 @@
-function Contador({ titulo, fase, valor, onSumar, onRestar }) {
+function Contador({ titulo, fase, valor, puedeSumar, onSumar, onRestar }) {
   const puedeRestar = !(fase === "Malas" && valor === 0);
-  const puedeSumar = !(fase === "Buenas" && valor === 15);
 
   return (
     <div className="columna">

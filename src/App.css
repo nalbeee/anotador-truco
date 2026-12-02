@@ -21,6 +21,16 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
+.ganador {
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  background: #ffc107;
+  color: #1b1b1b;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
 .columnas {
   display: flex;
   gap: 2rem;
