@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Contador from "./Contador";
+import usePantallaEncendida from "./usePantallaEncendida";
 import { LIMITES, gano, mostrar, normalizarPartida, partidaNueva, restar, sumar } from "./puntaje";
 import "./App.css";
 
@@ -18,6 +19,7 @@ function cargarPartida() {
 function App() {
   const [partida, setPartida] = useState(cargarPartida);
   const { limite, nosotros, ellos } = partida;
+  usePantallaEncendida();
 
   useEffect(() => {
     try {
