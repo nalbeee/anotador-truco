@@ -1,16 +1,26 @@
-# React + Vite
+# Anotador de Truco
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App web para anotar los puntos de una partida de truco entre dos equipos (**Nosotros** y **Ellos**).
 
-Currently, two official plugins are available:
+## Reglas de puntaje
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- La partida es a 30 puntos: 15 **malas** y 15 **buenas**.
+- Con `+` se suma un punto. Al pasar de 15 malas se llega a 1 buena.
+- Con `−` se resta un punto (se puede corregir pasando de 1 buena a 15 malas).
+- **Nuevo juego** vuelve los dos equipos a 0 malas.
 
-## React Compiler
+## Cómo correrla
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requiere Node.js.
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # build de producción en dist/
+npm run preview  # sirve el build
+npm run lint     # oxlint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Stack
+
+React 19 + Vite, lint con oxlint.
